@@ -25,6 +25,21 @@
               git
               openssl
             ];
+
+            shellHook = ''
+              ./devenv up
+              _devenv_run() {
+                ./devenv "$@"
+                if [ $? -eq 127 ]; then
+                  command "$@"
+                fi
+              }
+              _devenv_accept_line() {
+                BUFFER="_devenv_run ''${BUFFER}"
+                zle .accept-line
+              }
+              zle -N accept-line _devenv_accept_line
+            '';
           };
         });
     };
